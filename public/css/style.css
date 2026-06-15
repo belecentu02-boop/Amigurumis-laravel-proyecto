@@ -1,0 +1,429 @@
+/* ===========================
+   AMIGURUMIS - style.css
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap');
+
+:root {
+    --rosa-fuerte: #c2185b;
+    --rosa-oscuro: #880e4f;
+    --rosa-claro: #fce4ec;
+    --rosa-fondo: #fff5f8;
+    --rosa-borde: #f8bbd0;
+    --texto: #3a3a3a;
+    --texto-suave: #888;
+    --blanco: #ffffff;
+    --sombra: 0 2px 12px rgba(194, 24, 91, 0.10);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: 'Minecraft';
+    src: url('../fonts/Minecraft.ttf') format('truetype'); /* Ruta al archivo y su formato */
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Monse';
+    src: url('../fonts/Monse.otf') format('opentype'); /* Ruta al archivo y su formato */
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: Monse;
+    background-image: url('../images/patronamigurumi.png'); /* Ruta a tu imagen de ovillos/diseño */
+    background-size: cover;                       /* Hace que la imagen cubra toda la pantalla */
+    background-position: center;                  /* Centra la imagen para que no se corte feo */
+    background-attachment: fixed;                 /* ¡CLAVE! Hace que el fondo se quede quieto al hacer scroll */
+    background-repeat: no-repeat;
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--rosa-fondo);
+    color: var(--texto);
+}
+
+.content-bubble {
+    background-color: rgba(255, 255, 255, 0.9); /* Blanco con 90% de opacidad */
+    border-radius: 20px; /* Bordes muy redondeados */
+    padding: 20px 30px; /* Espaciado interno */
+    margin-bottom: 20px; /* Espaciado entre burbujas */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    backdrop-filter: blur(5px); /* Opcional: difumina el fondo detrás de la burbuja */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
+}
+
+/* ── NAVBAR ── */
+.navbar {
+    background-color: var(--rosa-fuerte);
+    padding: 0 2rem;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(194,24,91,0.2);
+}
+
+.navbar-brand {
+    color: var(--blanco);
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+
+/* ── LAYOUT ── */
+.wrapper {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+    width: 220px;
+    background: var(--blanco);
+    border-right: 1px solid var(--rosa-borde);
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--rosa-oscuro);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: var(--rosa-claro);
+    color: var(--rosa-fuerte);
+}
+
+.sidebar .nav-link i {
+    font-size: 1.1rem;
+}
+
+/* ── CONTENIDO ── */
+.content {
+    flex: 1;
+    padding: 2rem;
+}
+
+/* ── CARDS ── */
+.card {
+    background: var(--blanco);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    border: none;
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-img-placeholder {
+    width: 100%;
+    height: 200px;
+    background: var(--rosa-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--rosa-borde);
+}
+
+.card-body {
+    padding: 1rem 1.2rem;
+}
+
+.card-title {
+    font-family: Minecraft;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.card-desc {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    margin-bottom: 8px;
+}
+
+.card-price {
+    font-family: Minecraft;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--rosa-fuerte);
+    margin-top: 6px;
+}
+
+.card-footer {
+    font-family: Minecraft;
+    padding: 0.75rem 1.2rem;
+    border-top: 1px solid var(--rosa-claro);
+    display: flex;
+    gap: 8px;
+    background: var(--blanco);
+}
+
+/* ── BADGE ── */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--rosa-claro);
+    color: var(--rosa-fuerte);
+}
+
+.badge.vendido {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge.reservado {
+    background: #fff8e1;
+    color: #f57f17;
+}
+
+/* ── GRILLA ── */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+/* ── BOTONES ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity 0.15s;
+}
+
+.btn:hover { opacity: 0.88; }
+
+.btn-primary {
+    background: var(--rosa-fuerte);
+    color: var(--blanco);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid #ccc;
+    color: var(--texto);
+}
+
+.btn-outline-danger {
+    background: transparent;
+    border: 1.5px solid #e57373;
+    color: #c62828;
+}
+
+.btn-sm {
+    padding: 5px 12px;
+    font-size: 0.82rem;
+}
+
+/* ── PÁGINA HEADER ── */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h4 {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* ── FORMULARIO ── */
+.form-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--blanco);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    padding: 2rem;
+}
+
+.form-card h5 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 5px;
+}
+
+.form-control,
+.form-select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: 'Nunito', sans-serif;
+    color: var(--texto);
+    background: var(--blanco);
+    transition: border-color 0.15s;
+    outline: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--rosa-fuerte);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* ── CALCULADOR ── */
+.calculador {
+    background: var(--rosa-claro);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+}
+
+.calculador-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 0;
+    font-size: 0.9rem;
+}
+
+.calculador-row span:first-child {
+    color: var(--texto-suave);
+}
+
+.calculador-row .valor {
+    font-weight: 700;
+    color: var(--rosa-fuerte);
+}
+
+.calculador-row .valor.sugerido {
+    color: var(--rosa-oscuro);
+    font-size: 1rem;
+}
+
+/* ── TABLA ── */
+.table-card {
+    background: var(--blanco);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead tr {
+    background: var(--rosa-claro);
+}
+
+thead th {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--rosa-oscuro);
+    text-align: left;
+}
+
+tbody tr {
+    border-bottom: 1px solid #fce4ec;
+    transition: background 0.1s;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #fff9fb;
+}
+
+tbody td {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+}
+
+.ganancia {
+    color: var(--rosa-fuerte);
+    font-weight: 700;
+}
+
+/* ── ALERTA ÉXITO ── */
+.alert-success {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #2e7d32;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* ── ESTADO VACÍO ── */
+.empty-state {
+    text-align: center;
+    padding: 4rem 0;
+    color: var(--texto-suave);
+}
+
+.empty-state .empty-icon {
+    font-size: 3.5rem;
+    color: var(--rosa-borde);
+    margin-bottom: 1rem;
+}
+
+/* ── FORM ACTIONS ── */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+}
+
+.form-actions .btn {
+    flex: 1;
+    justify-content: center;
+}
